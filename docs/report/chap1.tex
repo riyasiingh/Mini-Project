@@ -1,0 +1,40 @@
+\chapter{Introduction}
+
+This chapter introduces the academic workload forecasting and deadline collision detection system. It outlines the foundational background, research motivation, specific objectives, operational scope, and the structural organization of this project report.
+
+\section{Background}
+Undergraduate engineering programs present intensive curricula characterized by concurrent theoretical coursework, laboratory sessions, continuous assessments, and term projects. Digital productivity tools—such as Google Calendar, Microsoft Outlook, and standard task management platforms—serve primarily as static event registries. While these platforms track milestone timestamps and trigger proximal notifications, they lack semantic awareness of student bandwidth. Research in educational technology demonstrates that simple credit hours or static deadlines fail to capture real academic friction, as the cognitive effort required to prepare for rigorous assessments is heavily modulated by instructional contact hours and institutional schedules \cite{pardos2023credit, sargent2026beyond}. Moreover, while institutional timetabling models synchronize classroom slots, individual assessment deadlines remain decentralized across courses \cite{mallari2023university}.
+
+\section{Research Motivation}
+Academic underperformance, stress, and missed deadlines in higher education are rarely caused solely by aggregate workload volume; rather, they arise from deadline clustering within constrained temporal windows \cite{king2026understanding}. When multiple course instructors schedule major assessments, project submissions, and laboratory evaluations within the same 48-to-72-hour interval, student preparation bandwidth collapses. 
+
+Traditional calendar applications fail to detect this friction because they treat each deadline as an independent point in time rather than an extended interval requiring dedicated cognitive investment. Furthermore, non-working days, regional holidays, and dense instructional timetables constrict effective preparation capacity. Students typically discover these bottlenecks only days before submission, inducing severe cramming and academic fatigue. Developing an automated, capacity-aware calendar analytics engine is essential to provide actionable, advance visibility into academic stress points \cite{sargent2026beyond, king2026understanding}.
+
+\section{Research Objectives}
+The primary objective of this project is to build an algorithmic capacity modeling and collision detection system. The targeted goals include:
+\begin{enumerate}
+    \item Reviewing literature on learning analytics, workload modeling, and academic scheduling constraints.
+    \item Designing an ingestion and normalization engine that unifies semester timetables, assessment milestones, and institutional holiday calendars into an integrated schedule.
+    \item Formulating an algorithmic capacity model that calculates net available preparation hours by deducting mandatory lecture hours, laboratories, and non-working days.
+    \item Developing a deadline collision detection algorithm that flags temporal windows where required task effort exceeds student preparation capacity.
+    \item Implementing a responsive web dashboard that generates explainable, risk-tiered warnings (Low, Moderate, High) alongside workload intensity curves.
+\end{enumerate}
+
+\section{Scope of the Study}
+The scope of this project encompasses:
+\begin{itemize}
+    \item \textbf{Target Domain:} Undergraduate engineering students following semester curricula at the Usha Mittal Institute of Technology (UMIT), SNDT Women's University.
+    \item \textbf{Analytical Focus:} Modeling net preparation capacity based on deterministic schedule data (weekly timetable hours, official holiday calendars, fixed assessment deadlines).
+    \item \textbf{Functional Boundaries:} Algorithmic workload forecasting and risk categorization based on estimated task effort inputs and contact hour deductions.
+    \item \textbf{Exclusions:} The current scope excludes live biometric stress monitoring, real-time Learning Management System (LMS) API synchronization, and automated document text extraction via optical character recognition (OCR), which are identified for future institutional expansions.
+\end{itemize}
+
+\section{Structure of the Document}
+This report is organized into five core chapters:
+\begin{itemize}
+    \item \textbf{Chapter 1 (Introduction):} Introduces the problem background, motivation, formal objectives, and operational boundaries of the system.
+    \item \textbf{Chapter 2 (Review of Literature):} Provides a structured critical analysis of existing research across learning analytics, workload estimation models, and timetabling optimization.
+    \item \textbf{Chapter 3 (Methodology):} Details the analytical research design, capacity modeling equations, algorithmic collision detection logic, and ethical boundaries.
+    \item \textbf{Chapter 4 (Realization/Implementation):} Outlines the end-to-end software architecture, TikZ block diagrams, component development, unit and integration testing scenarios, and performance evaluation.
+    \item \textbf{Chapter 5 (Conclusion and Future Scope):} Synthesizes the achieved milestones, discusses technical limitations, and outlines future avenues for machine-learned effort estimation and LMS integration.
+\end{itemize}

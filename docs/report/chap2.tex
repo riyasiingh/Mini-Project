@@ -1,0 +1,58 @@
+\chapter{Review of Literature}
+
+\section{Introduction}
+Managing student academic load requires analyzing how educational commitments interact over time. This chapter reviews the theoretical and technical literature in learning analytics, workload quantification frameworks, assignment completion dynamics, and algorithmic timetabling models, establishing the research gaps this project addresses.
+
+\section{Scope of the Literature Review}
+The review examines four primary domains:
+\begin{itemize}
+    \item Quantitative models of undergraduate perceived workload versus curriculum credit structures.
+    \item Empirical frameworks evaluating time-on-task, cognitive friction, and student learning behaviors.
+    \item Qualitative and quantitative investigations into assignment failure and deadline management bottlenecks.
+    \item Combinatorial optimization and synchronization approaches in academic calendar scheduling.
+\end{itemize}
+
+\section{Search Strategy}
+Literature was gathered from IEEE Xplore, ACM Digital Library, ScienceDirect, and Google Scholar using targeted keywords: \textit{"learning analytics workload"}, \textit{"academic calendar synchronization"}, \textit{"deadline clustering higher education"}, \textit{"student time-on-task models"}, and \textit{"timetabling optimization"}. Publications were selected based on relevance to higher-education schedule dynamics, peer-reviewed indexing, and direct applicability to algorithmic modeling.
+
+\section{Thematic Organization}
+
+\subsection{Workload Perception versus Nominal Credits}
+Conventional academic systems measure student engagement via prescribed course credits. However, Pardos et al. \cite{pardos2023credit} demonstrated that nominal credit hours fail to predict actual undergraduate perceived workload. By analyzing institutional LMS engagement records across diverse student cohorts, their findings established that course design, distribution of continuous assessments, and localized deadlines dictate true student effort. Passive credit hour ratings mask temporary operational surges, leaving students vulnerable to severe short-term stress.
+
+\subsection{Beyond Static Time-on-Task Frameworks}
+Traditional models assume study effort is a static cumulative metric. Sargent et al. \cite{sargent2026beyond} proposed a multi-dimensional analytical framework arguing that raw time-on-task is inadequate for understanding academic friction. Their work highlights that identical hourly commitments produce differing cognitive strains depending on how activities are sequenced relative to contact instruction and recovery intervals. Evaluating workload requires modeling temporal distribution rather than gross semester totals.
+
+\subsection{Submission Dynamics and Deadline Clustering}
+King and Loddick \cite{king2026understanding} explored the systemic root causes behind student failure to submit assignments. Their findings revealed that academic non-completion stems predominantly from compound deadline overlap and poor temporal planning rather than a lack of academic capability. When consecutive deadlines collide within a narrow window, students experience cognitive overload, resulting in triage-based submission patterns, degraded quality, or complete non-submission.
+
+\subsection{Calendar Synchronization and Optimization}
+At the institutional administrative level, Mallari et al. \cite{mallari2023university} framed university coursework timetabling as an optimization problem to synchronize departmental calendars. While administrative timetabling resolves physical classroom and faculty assignment conflicts, it rarely optimizes down to individual student preparation horizons. Timetables are structured to prevent lecture slot clashes, leaving assessment deadlines decentralized and uncoordinated across independent course modules.
+
+\section{Critical Analysis and Identification of Gaps}
+Table~\ref{tab:lit_comparison} contrasts existing literature against the core requirements of proactive student workload forecasting.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|p{3.2cm}|p{3.8cm}|p{4.2cm}|p{3.2cm}|}
+\hline
+\textbf{Study} & \textbf{Focus Area} & \textbf{Key Strength} & \textbf{Identified Gap} \\
+\hline
+Pardos et al. \cite{pardos2023credit} & LMS activity \& workload perception & Correlates real digital trace data with student stress & Descriptive; does not forecast upcoming collisions \\
+\hline
+Sargent et al. \cite{sargent2026beyond} & Dynamic time-on-task frameworks & Nuanced analytical view of cognitive effort sequencing & Conceptual framework without consumer tooling \\
+\hline
+King \& Loddick \cite{king2026understanding} & Assignment non-submission causes & Identifies overlap as primary failure catalyst & Qualitative diagnosis; lacks algorithmic mitigation \\
+\hline
+Mallari et al. \cite{mallari2023university} & Coursework timetabling optimization & Strong mathematical programming for institutional sync & Administrative focus; ignores personal study bandwidth \\
+\hline
+\end{tabular}
+\caption{Comparison of relevant literature and identified research gaps}
+\label{tab:lit_comparison}
+\end{table}
+
+Existing research documents the adverse impact of deadline clusters and proves that credit metrics are structurally insufficient. However, a distinct gap remains: there is no lightweight, personal-level calendar analytics tool that calculates dynamic net study hours by subtracting mandatory instructional timetables and institutional holidays, proactively flagging deadline friction before cognitive overload occurs.
+
+\section{Relevance to This Project}
+This project builds directly upon the findings of Sargent et al. \cite{sargent2026beyond} and Pardos et al. \cite{pardos2023credit} by translating analytical workload insights into an algorithmic tool. By bridging the administrative scheduling models of Mallari et al. \cite{mallari2023university} and the student failure dynamics exposed by King and Loddick \cite{king2026understanding}, the proposed system actively models preparation capacity, providing explainable bottleneck forecasting directly to the learner.

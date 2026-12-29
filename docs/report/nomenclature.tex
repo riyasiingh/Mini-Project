@@ -1,0 +1,49 @@
+\begin{center}
+    {\LARGE \textbf{Nomenclature}}
+\end{center}
+\vspace{0.2cm}
+
+\noindent \textbf{\large List of Abbreviations}
+\vspace{0.1cm}
+
+\begingroup
+\renewcommand{\arraystretch}{0.95}
+\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabular}{@{}ll p{0.6cm} ll@{}}
+\textbf{EdTech} & Educational Technology          & & \textbf{API}  & Application Programming Interface \\
+\textbf{LMS}    & Learning Management System     & & \textbf{UI}   & User Interface \\
+\textbf{JSON}   & JavaScript Object Notation     & & \textbf{NLP}  & Natural Language Processing \\
+\textbf{OCR}    & Optical Character Recognition  & & \textbf{UMIT} & Usha Mittal Institute of Technology \\
+\textbf{SNDT}   & SNDT Women's University        & & & \\
+\end{tabular}
+\endgroup
+
+\vspace{0.35cm}
+\noindent \textbf{\large Mathematical Symbols and Variables}
+\vspace{0.1cm}
+
+\begingroup
+\renewcommand{\arraystretch}{0.88}
+\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabular}{@{}lp{12.4cm}@{}}
+$d$                          & Discrete calendar day index ($d \in \{1, 2, \dots, D\}$) \\
+$D$                          & Total number of days in the academic semester horizon \\
+$H_{\text{base}}$            & Nominal baseline discretionary waking hours per day \\
+$\delta_{\text{holiday}}(d)$ & Binary indicator for institutional holidays ($1$ if holiday, $0$ otherwise) \\
+$H_{\text{contact}}(d)$      & Scheduled classroom lecture and laboratory contact hours on day $d$ \\
+$H_{\text{fixed}}(d)$        & Scheduled fixed non-academic commitments on day $d$ \\
+$C(d)$                       & Net effective preparation capacity on day $d$ (hours) \\
+$C_{\text{net}}^{(k)}$       & Net available preparation capacity across preparation horizon of task $k$ \\
+$d_{\text{start}}^{(k)}$     & Announcement or start date index of academic task $k$ \\
+$d_{\text{sub}}^{(k)}$       & Submission deadline date index of academic task $k$ \\
+$\mathcal{T}_W$              & Sliding inspection window $[t_1, t_2]$ of width $W$ days \\
+$W$                          & Duration of sliding evaluation window (days) \\
+$\mathcal{K}_W$              & Set of academic tasks with deadlines falling within window $\mathcal{T}_W$ \\
+$E_k$                        & Estimated required preparation effort for task $k$ (hours) \\
+$E_{\text{total}}$           & Cumulative required workload effort within an evaluation window (hours) \\
+$C_{\text{window}}$          & Cumulative available preparation bandwidth within an evaluation window (hours) \\
+$I(\mathcal{T}_W)$           & Workload intensity ratio across sliding window $\mathcal{T}_W$ \\
+$\theta$                     & Collision detection threshold parameter ($\theta = 0.85$) \\
+$\epsilon$                   & Numerical stability constant to prevent division by zero \\
+\end{tabular}
+\endgroup

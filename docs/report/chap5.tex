@@ -1,0 +1,13 @@
+\chapter{Conclusion and Future Scope}
+
+\section{Conclusion}
+The conclusion of this study can be viewed from both theoretical and experimental perspectives. From a theoretical standpoint, this research contributes to the understanding of academic workload dynamics by demonstrating that student deadline stress is driven by temporal clustering and contact-hour deductions rather than aggregate semester credit metrics \cite{pardos2023credit, sargent2026beyond}. From an experimental perspective, the prototype demonstrated that deterministic capacity modeling can process academic schedules in real time, accurately isolating severe workload friction points with execution latencies below 5 milliseconds. The explainable risk categorization (Low, Moderate, High) highlights contributing tasks, providing students with actionable foresight to distribute effort well in advance and reduce assignment non-submission risks \cite{king2026understanding}. Overall, this project has achieved its objectives of modeling effective student capacity and building an explainable deadline collision detection platform.
+
+\section{Future Scope}
+Although significant progress has been achieved in formulating the core detection logic and client prototype, several extensions remain for future development:
+\begin{itemize}
+    \item \textbf{LMS Interoperability:} Integrating direct application programming interfaces (APIs) for Learning Management Systems such as Moodle and Canvas to automatically ingest assignment deadlines without manual entry \cite{pardos2023credit}.
+    \item \textbf{Automated Schedule Parsing:} Implementing Optical Character Recognition (OCR) and Natural Language Processing (NLP) modules to extract institutional timetables and university academic calendars directly from distributed PDF circulars \cite{mallari2023university}.
+    \item \textbf{Machine Learning Effort Estimation:} Augmenting the current heuristic task effort inputs with supervised learning models trained on historical student submission velocities to personalize effort forecasts ($E_k$) based on individual capabilities \cite{sargent2026beyond}.
+    \item \textbf{Adaptive Schedule Remediation:} Developing an automated recommendation engine that suggests optimal, staggered study milestones to balance student capacity dynamically throughout the semester \cite{king2026understanding}.
+\end{itemize}

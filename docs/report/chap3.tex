@@ -1,0 +1,79 @@
+\chapter{Analytical and Algorithmic Methodology}
+
+\section{Introduction to Methodology}
+This chapter delineates the quantitative and algorithmic formulation employed to evaluate student preparation capacity and forecast deadline collisions. Grounded in temporal learning analytics frameworks \cite{sargent2026beyond, pardos2023credit}, it details the mathematical model for effective bandwidth, defines the collision detection formulation, and outlines the analytical validation strategy.
+
+\section{Research Design}
+An analytical and algorithmic system design approach was adopted. Building on prior coursework synchronization formulations \cite{mallari2023university}, this research design mathematically models academic calendar friction as a deterministic capacity-constrained scheduling problem, translating temporal calendar datasets into continuous workload intensity profiles.
+
+\section{Research Approach}
+A quantitative, model-driven approach is implemented:
+\begin{enumerate}
+    \item Continuous parsing and decomposition of temporal schedules into discrete calendar intervals.
+    \item Mathematical subtraction of non-discretionary time sinks (lectures, labs, scheduled institutional non-working days).
+    \item Algorithmic window-sliding evaluation comparing required task effort against available capacity.
+\end{enumerate}
+
+\section{Mathematical Modeling of Preparation Capacity}
+As established by Pardos et al. \cite{pardos2023credit}, nominal credit hours alone do not capture actual preparation pressure. Therefore, let a semester timeline be discretized into chronological days $d \in \{1, 2, \dots, D\}$. For each day $d$, gross available discretionary time $T_{\text{gross}}$ is bounded by nominal non-instructional waking hours (defined as $H_{\text{base}}$ hours/day).
+
+\subsection{Deduction Formulation}
+Consistent with temporal workload sequencing principles \cite{sargent2026beyond}, effective daily capacity $C(d)$ is obtained by deducting mandatory institutional commitments:
+\begin{equation}
+C(d) = \max \Big( 0, \, \big(H_{\text{base}} \cdot (1 - \delta_{\text{holiday}}(d))\big) - H_{\text{contact}}(d) - H_{\text{fixed}}(d) \Big)
+\label{eq:daily_capacity}
+\end{equation}
+where:
+\begin{itemize}
+    \item $\delta_{\text{holiday}}(d) \in \{0, 1\}$ is an indicator variable denoting institutional holidays or exam study breaks ($1$ if designated holiday, $0$ otherwise).
+    \item $H_{\text{contact}}(d)$ represents scheduled classroom lectures and laboratory hours derived from the student's timetable on day $d$.
+    \item $H_{\text{fixed}}(d)$ represents fixed non-academic commitments.
+\end{itemize}
+
+\subsection{Effective Window Capacity}
+For any academic evaluation or project submission task $k$ with submission deadline $d_{\text{sub}}^{(k)}$ and announcement date $d_{\text{start}}^{(k)}$, the net available preparation capacity $C_{\text{net}}^{(k)}$ across the preparation horizon is defined as:
+\begin{equation}
+C_{\text{net}}^{(k)} = \sum_{d = d_{\text{start}}^{(k)}}^{d_{\text{sub}}^{(k)}} C(d)
+\label{eq:net_capacity}
+\end{equation}
+
+\section{Deadline Collision Detection Formulation}
+To mitigate the compound deadline overlap identified by King and Loddick \cite{king2026understanding}, let $\mathcal{T}_W$ represent an arbitrary sliding inspection window $[t_1, t_2]$ of duration $W = t_2 - t_1 + 1$ days. Let $\mathcal{K}_W$ denote the set of academic obligations falling due within this interval:
+\begin{equation}
+\mathcal{K}_W = \left\{ k \;\middle|\; d_{\text{sub}}^{(k)} \in [t_1, t_2] \right\}
+\end{equation}
+Each task $k$ has an estimated required effort metric $E_k$ expressed in equivalent preparation hours.
+
+\subsection{Workload Intensity Metric}
+The cumulative required workload effort $E_{\text{total}}(\mathcal{T}_W)$ within window $\mathcal{T}_W$ is:
+\begin{equation}
+E_{\text{total}}(\mathcal{T}_W) = \sum_{k \in \mathcal{K}_W} E_k
+\end{equation}
+The aggregated available preparation bandwidth over the corresponding window is:
+\begin{equation}
+C_{\text{window}}(\mathcal{T}_W) = \sum_{d = t_1}^{t_2} C(d)
+\end{equation}
+The workload intensity ratio $I(\mathcal{T}_W)$ is formulated as:
+\begin{equation}
+I(\mathcal{T}_W) = \frac{E_{\text{total}}(\mathcal{T}_W)}{C_{\text{window}}(\mathcal{T}_W) + \epsilon}
+\label{eq:intensity}
+\end{equation}
+where $\epsilon > 0$ is a small stability constant preventing division by zero during multi-day institutional shutdowns.
+
+\subsection{Risk Tier Classification}
+The system stratifies workload friction into discrete, explainable risk levels using empirical capacity threshold boundaries:
+\begin{equation}
+\text{Risk Tier}(\mathcal{T}_W) = 
+\begin{cases}
+\textbf{Low}, & I(\mathcal{T}_W) \le 0.50 \\
+\textbf{Moderate}, & 0.50 < I(\mathcal{T}_W) \le 0.85 \\
+\textbf{High (Collision)}, & I(\mathcal{T}_W) > 0.85
+\end{cases}
+\end{equation}
+An intensity $I(\mathcal{T}_W) > 0.85$ indicates an impending collision where required preparation exceeds realistic daily margins, increasing the risk of last-minute cramming or missed deadlines without schedule re-balancing \cite{king2026understanding}.
+
+\section{Sampling and Validation Dataset}
+To ensure reproducibility, validation is conducted on benchmark academic schedules derived from the Department of Information Technology at UMIT, SNDT Women's University. Schedules reflect typical Semester III coursework comprising five theoretical courses, three weekly laboratory slots (2 hours each), institutional university holidays, and continuous assessment schedules.
+
+\section{Research Ethics and Limitations}
+The system handles strictly non-sensitive academic schedule timelines, avoiding collection of personal identifiers, private communication logs, or biometric information. A recognized operational limitation is that required effort hours ($E_k$) depend initially on syllabus-specified guidelines or user self-estimation, which may vary across different learning velocities \cite{pardos2023credit}.
